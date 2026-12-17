@@ -1,0 +1,16 @@
+{
+  "name": "블렌더 3D 의상 클래스",
+  "short_name": "3D의상클래스",
+  "description": "블렌더로 3D 의상을 만드는 13강 강의: 슬라이드, 실습 체크리스트, 단축키, 퀴즈, 문제 해결",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121214",
+  "theme_color": "#121214",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블렌더 3D 의상 클래스</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#121214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3D 의상 클래스">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="claude:search" content="블렌더 3D 의상 클래스: 블렌더로 옷 만들기 강의 앱과 슬라이드. 천 시뮬레이션, 패턴 바느질, 핀, 주름 조각, UV 원단 재질, 리깅, 렌더링, 게임용 최적화. 13강, 단축키 사전, 문제 해결">
+<style>
+:root{--ac:#ff6a3d;--ac2:#3fb6a8;--bg:#f4f4f5;--card:#fff;--ink:#18181b;--sub:#5f5f68;--line:#e2e2e6;--soft:#ececef;--ok:#21865a;--bad:#c2392b;--sl:#1c1d21;--slink:#f2f2f3;--slsub:#a9abb3}
+[data-theme=dark]{--bg:#121214;--card:#1c1c20;--ink:#ececef;--sub:#a1a1aa;--line:#2f2f35;--soft:#26262b;--ok:#4cc38a;--bad:#ff7b6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;cursor:pointer;white-space:nowrap}
+.logo svg{flex:0 0 auto}
+.sp{flex:1}
+nav{display:flex;gap:2px;max-width:1100px;margin:0 auto;padding:0 10px;overflow-x:auto}
+nav button{border:0;background:none;padding:9px 13px;cursor:pointer;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap;font-weight:700}
+nav button.on{color:var(--ink);border-bottom-color:var(--ac)}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 80px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:700;font-size:14px;max-width:100%}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default}
+.muted{color:var(--sub);font-size:13px}
+h1{font-size:24px;margin:0 0 6px;line-height:1.3}h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:center}
+.ring{display:flex;align-items:center;gap:14px}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.part{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.part b{font-size:12px;font-weight:800;color:#fff;background:var(--ac2);border-radius:6px;padding:2px 8px}
+.part span{font-weight:800;font-size:17px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;width:100%;display:flex;flex-direction:column;gap:4px}
+.lc:hover,.lc:focus-visible{border-color:var(--ac);outline:none}
+.lc .no{font-size:12px;font-weight:800;color:var(--ac)}
+.lc .tt{font-weight:800;font-size:15px}
+.lc .st{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:12px;border-radius:999px;padding:1px 9px;background:var(--soft);color:var(--sub)}
+.pill.ok{background:var(--ok);color:#fff}
+.lhead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.lhead>div:first-child{flex:1;min-width:240px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700;font-size:14px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* slides */
+.deck{display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:start}
+.thumbs{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow:auto}
+.th{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 9px;text-align:left;cursor:pointer;font-size:13px}
+.th.on{border-color:var(--ac);box-shadow:inset 3px 0 0 var(--ac)}
+.slide{container-type:inline-size;aspect-ratio:16/9;width:100%;background:var(--sl);color:var(--slink);border-radius:10px;overflow:hidden;position:relative}
+.sin{position:absolute;inset:0;padding:6cqw 7cqw 5cqw;display:flex;flex-direction:column}
+.sin .sh{font-size:3.6cqw;font-weight:800;margin:0 0 2.6cqw;line-height:1.25;display:flex;align-items:center;gap:1.4cqw}
+.sin .sh::before{content:"";width:.8cqw;height:3.4cqw;background:var(--ac);border-radius:.3cqw;flex:0 0 auto}
+.sin ul{margin:0;padding-left:3cqw;font-size:2.35cqw;line-height:1.6}
+.sin li{margin:.6cqw 0}.sin li::marker{color:var(--ac)}
+.sin table{border-collapse:collapse;font-size:2.05cqw;width:100%}
+.sin th{text-align:left;color:var(--slsub);font-weight:700;border-bottom:.2cqw solid #3a3b42;padding:.7cqw 1cqw}
+.sin td{border-bottom:.1cqw solid #2c2d33;padding:.8cqw 1cqw}
+.sin td:first-child{font-weight:700}
+.skeys{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw 2.4cqw;font-size:2.15cqw}
+.skeys div{display:flex;align-items:center;gap:1.4cqw;background:#25262c;border-radius:.8cqw;padding:1cqw 1.4cqw}
+.skeys b{color:#fff;background:#3a3b43;border-bottom:.3cqw solid #17181b;border-radius:.6cqw;padding:.2cqw 1cqw;white-space:nowrap;font-weight:700}
+.sflow{display:flex;align-items:center;gap:1cqw;flex-wrap:wrap;font-size:2.2cqw;margin-top:3cqw}
+.sflow div{background:#25262c;border:.15cqw solid #3a3b42;border-radius:1cqw;padding:2cqw 1.6cqw;flex:1;min-width:14cqw;text-align:center;font-weight:700}
+.sflow div small{display:block;color:var(--ac);font-size:1.6cqw;font-weight:800;margin-bottom:.6cqw}
+.sflow i{color:var(--ac);font-style:normal;font-size:2.6cqw}
+.scmp{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;font-size:2.2cqw}
+.scmp>div{background:#25262c;border-radius:1.2cqw;padding:2.2cqw;border-top:.5cqw solid var(--ac)}
+.scmp>div:nth-child(2){border-top-color:var(--ac2)}
+.scmp b{display:block;font-size:2.6cqw;margin-bottom:1cqw}
+.scmp ul{padding-left:2.6cqw;font-size:2.15cqw}
+.stitle{justify-content:center}
+.stitle .big{max-width:60cqw;position:relative;font-size:5.6cqw;font-weight:900;line-height:1.15;letter-spacing:-.02em}
+.stitle .sub{font-size:2.4cqw;color:var(--ac);font-weight:800;margin-bottom:2cqw;letter-spacing:.05em}
+.stitle .deco{position:absolute;right:-3cqw;bottom:-14cqw;width:40cqw;opacity:.6}
+.stitle .sub,.stitle>div:last-child{position:relative}
+.sfoot{position:absolute;left:7cqw;right:7cqw;bottom:2.4cqw;display:flex;justify-content:space-between;font-size:1.4cqw;color:var(--slsub)}
+.sctl{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.note{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+.note b{color:var(--ac)}
+/* present */
+#present{position:fixed;inset:0;background:#08080a;z-index:30;display:flex;flex-direction:column}
+#present .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
+#present .slide{border-radius:0;width:min(100%,calc((100vh - 70px)*16/9))}
+#present .pbar{display:flex;align-items:center;gap:10px;padding:8px 14px;color:#ccc;font-size:13px;background:#111114}
+#present .pbar .btn{background:#222228;border-color:#333;color:#eee}
+#present .pnote{color:#ddd;background:#17171b;padding:10px 16px;font-size:14px;max-height:22vh;overflow:auto}
+.prog{height:3px;background:#222}.prog i{display:block;height:100%;background:var(--ac)}
+/* practice */
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
+.step input{margin-top:5px;accent-color:var(--ac);width:18px;height:18px;flex:0 0 auto}
+.step .n{font-weight:800;color:var(--ac);min-width:22px}
+.step.done span{color:var(--sub);text-decoration:line-through}
+kbd{display:inline-block;font:700 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;margin:1px 2px;white-space:nowrap}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th{text-align:left;color:var(--sub);font-size:12px;padding:6px;border-bottom:1px solid var(--line)}
+table.t td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.warn{border-left:4px solid var(--bad);padding:8px 12px;background:var(--soft);border-radius:0 8px 8px 0;margin:6px 0;font-size:14px}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q .opts{display:grid;gap:6px;margin-top:8px}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;text-align:left;cursor:pointer;font-size:14px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.exp{font-size:13px;margin-top:6px}
+.task{border:2px dashed var(--ac);border-radius:12px;padding:14px;margin-top:14px}
+.srch{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.tr{border-top:1px solid var(--line);padding:10px 0}
+.tr>button{all:unset;cursor:pointer;display:block;width:100%;font-weight:700}
+.tr>button:focus-visible{outline:2px solid var(--ac)}
+.tr ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.hide{display:none!important}
+@media (max-width:860px){.deck{grid-template-columns:1fr}.thumbs{flex-direction:row;overflow-x:auto;max-height:none}.th{min-width:130px}.hero{grid-template-columns:1fr}}
+@media (max-width:480px){main{padding:14px 10px 70px}nav button{padding:9px 9px;font-size:14px}.top{padding:8px 10px}.logo span{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo" id="home-link" role="link" tabindex="0">
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 3 L4 6 L5.5 11 L7.5 10.2 L7.5 23 L18.5 23 L18.5 10.2 L20.5 11 L22 6 L18 3 Q13 7 8 3 Z" fill="var(--ac)"/><path d="M10 8 Q13 10 16 8" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="1.6 1.4"/></svg>
+  <span>블렌더 3D 의상 클래스</span></div><div class="sp"></div>
+  <button class="btn sm" id="theme">라이트</button></div>
+ <nav id="nav"><button data-v="home" class="on">강의 목록</button><button data-v="keys">단축키 사전</button><button data-v="trouble">문제 해결</button></nav>
+</header>
+<main id="main"></main>
+<div id="present" class="hide" role="dialog" aria-label="발표 모드">
+ <div class="prog"><i id="pr-prog"></i></div>
+ <div class="stage" id="pr-stage"></div>
+ <div class="pnote hide" id="pr-note"></div>
+ <div class="pbar"><button class="btn sm" id="pr-prev">이전</button><button class="btn sm" id="pr-next">다음</button><span id="pr-count"></span><span class="sp"></span><button class="btn sm" id="pr-n">노트(N)</button><button class="btn sm" id="pr-x">닫기(Esc)</button></div>
+</div>
+<script>
+const PARTS = [
+ {id:1, t:'입문', d:'블렌더 화면, 조작, 모델링 기초, 아바타 준비'},
+ {id:2, t:'의상 만들기', d:'직접 모델링, 천 시뮬레이션, 패턴 바느질, 핀 고정'},
+ {id:3, t:'디테일과 원단', d:'주름 조각, 스티치·단추, UV와 원단 재질'},
+ {id:4, t:'심화', d:'리깅과 애니메이션, 겹쳐 입기와 문제 해결, 렌더링, 게임용 최적화'}
+];
+
+const LESSONS = [
+/* ---------------- PART 1 ---------------- */
+{id:'l01', p:1, t:'블렌더 화면과 기본 조작', time:'60분',
+ goal:'블렌더 화면 구성을 이해하고, 시점 이동과 오브젝트 선택·이동·회전·크기 조절을 손에 익힌다.',
+ slides:[
+  {t:'title', h:'블렌더 화면과 기본 조작', sub:'1강 · 입문'},
+  {h:'이 강의에서 만들 것', b:['블렌더만으로 티셔츠, 스커트, 후드 등 3D 의상 제작','천 시뮬레이션으로 자연스러운 주름 만들기','원단 재질을 입혀 포트폴리오용 이미지 렌더링','블렌더 4.2 LTS 이상 기준 (메뉴 위치는 버전마다 조금 다를 수 있어요)'], n:'수강생에게 완성작 예시를 먼저 보여 주면 동기 부여가 됩니다.'},
+  {h:'화면 구성', tb:[['영역','하는 일'],['3D 뷰포트','모델을 보고 편집하는 메인 화면'],['아웃라이너(오른쪽 위)','장면 속 오브젝트 목록'],['속성 패널(오른쪽 아래)','모디파이어, 물리, 재질 등 설정'],['타임라인(아래)','애니메이션과 시뮬레이션 프레임']]},
+  {h:'시점 조작', k:[['마우스 휠 드래그','회전(오빗)'],['Shift + 휠 드래그','화면 이동(팬)'],['휠 굴리기','확대·축소'],['Numpad 1 / 3 / 7','앞 / 오른쪽 / 위에서 보기'],['Numpad .','선택한 것으로 화면 맞추기'],['~ (물결)','시점 선택 원형 메뉴']], n:'노트북 사용자는 환경 설정 > 입력 > "3버튼 마우스 에뮬레이트"와 "숫자 패드 에뮬레이트"를 켜게 하세요.'},
+  {h:'기본 변형 G · R · S', k:[['G','이동'],['R','회전'],['S','크기'],['G → X/Y/Z','축 고정 이동'],['G → X → 2','X축으로 2m 이동'],['우클릭 / Esc','취소']]},
+  {h:'꼭 알아 둘 키', k:[['Shift + A','오브젝트 추가'],['X','삭제'],['Ctrl + Z','되돌리기'],['F3','기능 검색'],['N / T','사이드바 / 도구 모음'],['Ctrl + Space','영역 최대화']]},
+  {h:'정리', f:['화면 구성 익히기','시점 돌려 보기','추가·선택하기','G R S로 변형','저장(Ctrl + S)']}
+ ],
+ steps:['블렌더를 실행하고 기본 큐브가 있는 새 파일을 연다','마우스 휠 드래그로 화면을 돌리고, Shift + 휠 드래그로 이동, 휠로 확대해 본다','Numpad 1, 3, 7을 눌러 앞·옆·위 시점을 확인한다','큐브를 클릭해 선택하고 G, R, S로 움직여 본다','G → Z → 1 을 눌러 큐브를 위로 1m 올린다','Shift + A > 메시 > UV 구체를 추가하고 X로 삭제해 본다','Ctrl + S로 파일을 저장한다'],
+ keys:[['마우스 휠 드래그','시점 회전'],['Shift + 휠 드래그','화면 이동'],['Numpad 1/3/7','앞/옆/위 시점'],['Numpad .','선택 대상으로 맞추기'],['G / R / S','이동 / 회전 / 크기'],['Shift + A','추가'],['X','삭제'],['F3','검색'],['Ctrl + S','저장']],
+ mistakes:['숫자 패드가 없는 노트북에서 시점 키가 안 먹는 경우: 숫자 패드 에뮬레이트를 켠다','변형 중 마우스 왼쪽 클릭 전에 다른 키를 눌러 의도와 다르게 바뀜: 우클릭이나 Esc로 취소']
+ ,quiz:[
+  {q:'오브젝트를 Z축 방향으로만 움직이려면?', o:['G 누른 뒤 Z','R 누른 뒤 Z','S 누른 뒤 Z','Shift + Z'], a:0, e:'G(이동) 후 축 키를 누르면 그 축으로만 움직입니다.'},
+  {q:'선택한 오브젝트를 화면 가운데로 크게 보려면?', o:['Numpad 5','Numpad .','Home','F'], a:1, e:'Numpad . (마침표)는 선택 대상에 화면을 맞춥니다.'},
+  {q:'메뉴에서 기능 이름으로 검색하는 키는?', o:['F1','F3','Tab','Ctrl + F'], a:1, e:'F3을 누르면 기능을 이름으로 찾아 실행할 수 있습니다.'}
+ ],
+ task:'큐브, 구, 원기둥을 추가해 간단한 눈사람을 만들고 저장하세요. 시점 조작과 G R S만 사용합니다.'},
+
+{id:'l02', p:1, t:'모델링 기초: 메시 편집', time:'90분',
+ goal:'편집 모드에서 점·선·면을 다루고, 돌출·루프 컷·미러·세분화로 형태를 만든다.',
+ slides:[
+  {t:'title', h:'모델링 기초: 메시 편집', sub:'2강 · 입문'},
+  {h:'메시는 점·선·면', c:[['오브젝트 모드',['오브젝트 전체를 옮기고 설정','모디파이어, 물리 적용']],['편집 모드 (Tab)',['점(1) · 선(2) · 면(3) 편집','형태를 직접 만든다']]]},
+  {h:'편집 모드 핵심 키', k:[['Tab','편집 모드 전환'],['1 / 2 / 3','점 / 선 / 면 선택'],['Alt + 클릭','루프(한 줄) 선택'],['E','돌출(익스트루드)'],['Ctrl + R','루프 컷'],['I','인셋(안쪽 면)'],['Ctrl + B','베벨'],['K','나이프']]},
+  {h:'의상 모델링에 꼭 필요한 기능', tb:[['기능','의상에서 쓰는 곳'],['미러 모디파이어','좌우 대칭인 옷을 반쪽만 작업'],['서브디비전 서피스','각진 면을 부드럽게'],['솔리디파이','천에 두께 주기'],['비례 편집(O)','주변까지 부드럽게 함께 움직이기']]},
+  {h:'좋은 토폴로지란', b:['면은 가능하면 사각형(쿼드)으로','면 크기를 고르게 – 시뮬레이션이 안정적','오각형 이상(n-gon)은 피하기','주름이 생길 곳은 면을 더 촘촘하게'], n:'토폴로지가 고르지 않으면 천 시뮬레이션에서 일부만 늘어나거나 뾰족하게 튀어나옵니다.'},
+  {h:'실습 흐름', f:['평면 추가','미러 적용','돌출로 형태','루프 컷으로 분할','서브디비전']}
+ ],
+ steps:['Shift + A > 메시 > 평면을 추가하고 Tab으로 편집 모드에 들어간다','2를 눌러 선 선택 모드로 바꾸고, 한 변을 선택해 E로 돌출해 본다','Ctrl + R로 면 가운데에 루프 컷을 넣는다','오브젝트 모드로 나와 모디파이어 패널에서 미러를 추가하고, 오른쪽 절반을 지운 뒤 왼쪽만 편집해 본다','서브디비전 서피스 모디파이어를 추가하거나 Ctrl + 2를 누른다','O로 비례 편집을 켜고 점 하나를 움직이며 휠로 영향 범위를 조절한다'],
+ keys:[['Tab','편집/오브젝트 모드'],['1 / 2 / 3','점 / 선 / 면'],['Alt + 클릭','루프 선택'],['E','돌출'],['Ctrl + R','루프 컷'],['F','면 채우기'],['M','병합'],['O','비례 편집'],['Ctrl + 1~3','서브디비전 단계'],['L','연결된 부분 선택']],
+ params:[['미러','Clipping(클리핑) 켜기','가운데 점이 반대편으로 넘어가지 않게'],['서브디비전','뷰포트 1~2, 렌더 2','처음엔 낮게']],
+ mistakes:['미러 가운데 이음새가 벌어짐: 미러의 클리핑(Clipping)을 켠다','서브디비전 후 모양이 너무 둥글어짐: 모서리 근처에 루프 컷을 추가해 단단하게 잡는다']
+ ,quiz:[
+  {q:'면에 고리 모양으로 선을 한 줄 추가하는 기능은?', o:['E 돌출','Ctrl + R 루프 컷','K 나이프','F 채우기'], a:1, e:'루프 컷은 면 전체를 한 바퀴 도는 선을 추가합니다.'},
+  {q:'천 시뮬레이션에 가장 좋은 면 구성은?', o:['크기가 제각각인 삼각형','고른 크기의 사각형 또는 삼각형','큰 n-gon 하나','면 없이 선만'], a:1, e:'면 크기가 고를수록 천이 고르게 늘어나고 안정적으로 계산됩니다.'},
+  {q:'좌우 대칭 옷을 반쪽만 작업하게 해 주는 것은?', o:['솔리디파이','미러 모디파이어','쉬링크랩','배열'], a:1, e:'미러 모디파이어가 반대편을 자동으로 만들어 줍니다.'}
+ ],
+ task:'평면에서 시작해 미러와 돌출만으로 단순한 민소매 상의 형태(앞판)를 만들어 보세요.'},
+
+{id:'l03', p:1, t:'아바타(마네킹) 준비', time:'60분',
+ goal:'옷을 입힐 아바타를 실제 크기로 준비하고, 천이 부딪힐 충돌(Collision)을 설정한다.',
+ slides:[
+  {t:'title', h:'아바타(마네킹) 준비', sub:'3강 · 입문'},
+  {h:'아바타는 어디서?', b:['직접 모델링한 단순 마네킹','무료·유료 인체 모델 (라이선스 확인 필수)','MakeHuman 같은 무료 인체 생성 도구에서 내보내기','처음에는 단순한 형태가 시뮬레이션에 유리']},
+  {h:'크기를 실제처럼', b:['블렌더 1단위 = 1m','키 약 1.6~1.8m로 맞추기','크기를 바꾼 뒤 Ctrl + A > 배율(Scale) 적용','배율이 1이 아니면 시뮬레이션이 이상하게 동작'], n:'천 시뮬레이션은 실제 단위를 기준으로 계산합니다. 배율 적용을 빼먹는 실수가 가장 흔합니다.'},
+  {h:'충돌(Collision) 설정', tb:[['항목','권장 시작값','설명'],['물리 > 충돌','켜기','천이 몸을 통과하지 않게'],['두께 외부(Outer)','0.005~0.02','몸 표면에서 천이 떨어질 거리'],['단일 면(Single Sided)','상황에 따라','얇은 면 충돌 처리']]},
+  {h:'충돌용 대리 모델', c:[['고해상도 아바타',['렌더링에 사용','충돌 계산이 느림']],['저해상도 대리 모델',['충돌 계산에만 사용','렌더에서는 숨김','속도와 안정성 향상']]]},
+  {h:'준비 체크', f:['아바타 불러오기','키 1.7m 맞추기','배율 적용','충돌 켜기','T포즈/A포즈 확인']}
+ ],
+ steps:['파일 > 가져오기로 아바타를 불러오거나 단순 마네킹을 모델링한다','N 사이드바에서 치수(Dimensions)를 보고 키가 약 1.7m가 되게 S로 조절한다','Ctrl + A > 배율(Scale)로 배율을 1로 적용한다','바닥이 Z=0에 오도록 아바타를 옮긴다','속성 패널 > 물리 > 충돌(Collision)을 켠다','충돌의 두께 외부(Outer) 값을 0.01 정도로 설정한다','(선택) 아바타를 복제해 데시메이트 모디파이어로 가볍게 만든 충돌용 대리 모델을 만든다'],
+ keys:[['N','사이드바(치수 확인)'],['Ctrl + A','변형 적용'],['Shift + D','복제'],['H / Alt + H','숨기기 / 다시 보이기']],
+ params:[['충돌 두께 외부','0.005~0.02','작을수록 몸에 붙지만 뚫림 위험'],['데시메이트 비율','0.1~0.3','충돌용 대리 모델']],
+ mistakes:['배율 미적용: 천이 너무 무겁거나 가볍게 움직임 → Ctrl + A로 배율 적용','아바타 메시에 구멍·뒤집힌 면이 있음: 편집 모드에서 Shift + N으로 법선 재계산']
+ ,quiz:[
+  {q:'아바타 크기를 바꾼 뒤 꼭 해야 할 일은?', o:['재질 추가','Ctrl + A로 배율 적용','렌더링','UV 펼치기'], a:1, e:'배율을 1로 적용해야 시뮬레이션이 실제 크기로 계산됩니다.'},
+  {q:'천이 아바타를 통과하지 않게 아바타에 켜는 물리는?', o:['천(Cloth)','충돌(Collision)','유체','소프트 바디'], a:1, e:'몸(아바타)에는 충돌, 옷에는 천을 설정합니다.'}
+ ],
+ task:'아바타를 키 1.7m로 맞추고 배율 적용과 충돌 설정까지 마친 파일을 저장하세요. 이 파일을 이후 강의에서 계속 씁니다.'},
+
+/* ---------------- PART 2 ---------------- */
+{id:'l04', p:2, t:'티셔츠 직접 모델링', time:'120분',
+ goal:'아바타 몸의 면을 복제해 티셔츠 형태를 만들고, 쉬링크랩·솔리디파이로 옷처럼 다듬는다.',
+ slides:[
+  {t:'title', h:'티셔츠 직접 모델링', sub:'4강 · 의상 만들기'},
+  {h:'두 가지 제작 방법', c:[['직접 모델링',['빠르고 형태를 정확히 제어','게임용·스타일라이즈드 의상에 적합']],['천 시뮬레이션',['자연스러운 주름','사실적인 의상에 적합 (5~7강)']]]},
+  {h:'몸에서 옷 뽑아내기', f:['몸 면 선택','Shift + D 복제','P로 분리','크기 살짝 키우기','형태 다듬기']},
+  {h:'옷처럼 만드는 모디파이어 순서', tb:[['순서','모디파이어','역할'],['1','미러','좌우 대칭'],['2','서브디비전','부드럽게'],['3','쉬링크랩','몸 형태 따라가기'],['4','솔리디파이','천 두께'],['5','서브디비전(마지막)','두께 가장자리 정리']], n:'모디파이어는 위에서 아래 순서로 계산됩니다. 순서를 바꿔 보며 차이를 보여 주세요.'},
+  {h:'디테일 넣기', b:['소매·밑단: 가장자리 선택 후 E로 살짝 접어 넣기','목둘레: Ctrl + R로 루프를 추가해 립 넥 표현','헐렁함: 비례 편집(O)으로 몸에서 떨어뜨리기','주름은 8강에서 조각(스컬프트)으로 추가']},
+  {h:'자주 하는 실수', b:['몸과 옷이 겹쳐 피부가 튀어나옴 → Alt + S로 옷을 부풀리기','솔리디파이 두께가 너무 두꺼움 → 0.003~0.006m','법선 방향 반대 → Shift + N']}
+ ],
+ steps:['아바타를 선택하고 Tab으로 편집 모드, 3(면 선택)으로 바꾼다','몸통과 위팔 부분 면을 선택한다 (Alt + 클릭 루프 선택, Ctrl + Numpad +로 선택 확장)','Shift + D로 복제한 뒤 우클릭으로 제자리에 두고, P > 선택(Selection)으로 분리한다','오브젝트 모드에서 새 오브젝트를 선택해 이름을 T-shirt로 바꾼다','편집 모드에서 전체 선택(A) 후 Alt + S로 몸에서 0.5~1cm 정도 부풀린다','모디파이어: 서브디비전 → 쉬링크랩(대상: 아바타, 오프셋 0.005) → 솔리디파이(두께 0.004) 순으로 추가한다','소매와 밑단 가장자리를 Alt + 클릭으로 선택하고 E로 살짝 돌출해 단을 만든다'],
+ keys:[['Shift + D','복제'],['P','분리'],['Alt + S','부풀리기/줄이기'],['Ctrl + Numpad +/-','선택 확장/축소'],['Shift + N','법선 재계산'],['Ctrl + I','선택 반전']],
+ params:[['쉬링크랩 오프셋','0.003~0.01m','몸과 옷의 간격'],['솔리디파이 두께','0.003~0.006m','얇은 면 티셔츠'],['솔리디파이 오프셋','-1 또는 1','두께 방향(안/밖)']],
+ mistakes:['쉬링크랩 후 옷이 피부처럼 너무 붙음: 오프셋을 키우거나 쉬링크랩을 빼고 직접 다듬는다','분리하지 않고 작업해 아바타가 함께 바뀜: P로 반드시 분리']
+ ,quiz:[
+  {q:'편집 모드에서 선택한 면을 별도 오브젝트로 떼어 내는 키는?', o:['Ctrl + J','P','Shift + D','M'], a:1, e:'P > 선택(Selection)으로 분리합니다. Ctrl + J는 반대로 합치기입니다.'},
+  {q:'얇은 면에 천 두께를 주는 모디파이어는?', o:['솔리디파이','베벨','데시메이트','배열'], a:0, e:'솔리디파이가 면에 두께를 줍니다.'},
+  {q:'옷이 몸 형태를 따라가게 하는 모디파이어는?', o:['미러','쉬링크랩','캐스트','웨이브'], a:1, e:'쉬링크랩은 대상 표면에 붙도록 형태를 맞춥니다.'}
+ ],
+ task:'아바타 몸에서 반팔 티셔츠를 만들어 두께와 소매·밑단까지 완성하세요. 정면·측면 스크린샷 2장을 제출합니다.'},
+
+{id:'l05', p:2, t:'천 시뮬레이션 기초', time:'90분',
+ goal:'천(Cloth) 물리의 핵심 설정을 이해하고, 식탁보·망토처럼 떨어지는 천을 시뮬레이션한다.',
+ slides:[
+  {t:'title', h:'천 시뮬레이션 기초', sub:'5강 · 의상 만들기'},
+  {h:'시뮬레이션의 3요소', f:['천(Cloth): 옷','충돌(Collision): 몸·바닥','캐시(Cache): 계산 저장']},
+  {h:'원단 프리셋으로 시작', tb:[['프리셋','느낌'],['Cotton(면)','기본, 적당히 늘어짐'],['Denim(데님)','뻣뻣하고 무거움'],['Leather(가죽)','매우 뻣뻣'],['Silk(실크)','가볍고 잘 흐름'],['Rubber(고무)','잘 늘어나고 튕김']], n:'천 패널 제목 옆 프리셋 메뉴에서 고를 수 있습니다. 수치를 외우기보다 프리셋에서 출발해 조절하는 습관을 들이게 하세요.'},
+  {h:'꼭 알아야 할 설정', tb:[['설정','올리면'],['품질 단계(Quality Steps)','정확·느림, 뚫림 감소'],['정점 질량(Vertex Mass)','무겁게 처짐'],['장력·압축 강성','덜 늘어남'],['굽힘 강성(Bending)','주름이 크고 뻣뻣'],['충돌 거리(Distance)','몸에서 더 떨어짐']]},
+  {h:'해상도가 주름을 만든다', c:[['면이 적으면',['주름이 굵고 각짐','계산 빠름']],['면이 많으면',['주름이 잘고 자연스러움','계산 느림']]], n:'평면을 세분화(Subdivide)할 때 30~50 정도로 시작하게 하세요.'},
+  {h:'굽기(Bake)', b:['캐시 패널에서 시작·끝 프레임 설정','굽기(Bake)를 누르면 계산 결과 저장','설정을 바꾸면 굽기 삭제 후 다시','마음에 드는 프레임에서 모디파이어 적용(Apply)으로 형태 고정']}
+ ],
+ steps:['바닥(평면)과 그 위에 UV 구체를 놓고, 둘 다 물리 > 충돌을 켠다','구체 위에 평면을 하나 더 추가하고, 편집 모드에서 우클릭 > 세분화(Subdivide), 자르기 수 30으로 나눈다','평면에 물리 > 천(Cloth)을 켜고 프리셋을 Cotton으로 고른다','Space로 재생해 천이 떨어져 구체를 덮는지 본다','충돌 패널에서 자체 충돌(Self Collisions)을 켜고 다시 재생한다','프리셋을 Silk, Denim으로 바꿔 차이를 비교한다','캐시 > 굽기(Bake)로 결과를 저장하고, 원하는 프레임에서 모디파이어 > 적용(Ctrl + A)으로 고정한다','솔리디파이와 서브디비전을 추가해 두께와 부드러움을 준다'],
+ keys:[['Space','재생/정지'],['Shift + ←','처음 프레임으로'],['← / →','한 프레임 이동'],['Ctrl + A (모디파이어 위)','모디파이어 적용']],
+ params:[['품질 단계','5(기본) → 8~15','뚫림이 보이면 올리기'],['충돌 거리','0.005~0.015m','옷과 몸 간격'],['자체 충돌 거리','0.005~0.015m','천끼리 겹침 방지'],['세분화 자르기 수','30~60','주름 해상도']],
+ mistakes:['재생해도 천이 안 움직임: 시작 프레임(1)으로 돌아가서 재생, 캐시가 이미 구워졌는지 확인','천이 물체를 통과: 품질 단계와 충돌 품질을 올리고, 충돌 오브젝트의 두께를 키운다','솔리디파이를 천 모디파이어보다 위에 둠: 천 계산이 느려지고 불안정 → 천 아래로 옮긴다']
+ ,quiz:[
+  {q:'천이 충돌 물체를 뚫고 지나갈 때 먼저 올려 볼 값은?', o:['정점 질량','품질 단계','공기 점성','프레임 속도'], a:1, e:'품질 단계(Quality Steps)를 올리면 계산이 촘촘해져 뚫림이 줄어듭니다.'},
+  {q:'시뮬레이션 결과를 저장해 두는 기능은?', o:['렌더','굽기(Bake)','적용','내보내기'], a:1, e:'캐시 패널의 굽기(Bake)로 결과를 저장합니다.'},
+  {q:'솔리디파이 모디파이어는 천 모디파이어의 어디에 두는 것이 좋을까?', o:['천 위','천 아래','어디든 같다','쓰면 안 된다'], a:1, e:'두께는 시뮬레이션 뒤에 주는 것이 빠르고 안정적입니다.'}
+ ],
+ task:'의자나 탁자 위에 식탁보가 떨어지는 장면을 만들고, Cotton과 Silk 두 버전을 렌더링해 비교하세요.'},
+
+{id:'l06', p:2, t:'패턴과 바느질(Sewing)', time:'150분',
+ goal:'실제 옷처럼 평면 패턴을 만들고, 바느질 스프링으로 아바타 위에서 꿰매 스커트와 티셔츠를 만든다.',
+ slides:[
+  {t:'title', h:'패턴과 바느질(Sewing)', sub:'6강 · 의상 만들기'},
+  {h:'실제 옷 만드는 방식 그대로', f:['평면 패턴 그리기','몸 앞뒤에 배치','이을 선 연결','바느질 시뮬레이션','형태 고정']},
+  {h:'패턴 만들기', b:['정면(Numpad 1)에서 평면으로 패턴 외곽선을 그린다','외곽 정점 수를 맞추면 바느질이 쉽다','면은 고르게: 격자 채우기(Grid Fill)나 세분화 사용','앞판·뒤판은 하나의 오브젝트 안에 둔다'], n:'바느질은 같은 오브젝트 안의 선끼리만 됩니다. 앞판과 뒤판을 Ctrl + J로 합치는 단계를 꼭 확인하세요.'},
+  {h:'바느질 선 만들기', k:[['꿰맬 두 가장자리 선택','앞판 옆선 + 뒤판 옆선'],['엣지 루프 브리지','우클릭 > Bridge Edge Loops'],['X > 면만(Only Faces)','면은 지우고 선만 남김'],['남은 선','= 바느질 스프링']]},
+  {h:'천 설정: 셰이프 패널', tb:[['설정','값','설명'],['바느질(Sewing)','켜기','선이 줄어들며 꿰매짐'],['최대 바느질 힘','0~10 (0은 제한 없음)','너무 세면 터지듯 튐'],['수축(Shrinking)','0~0.05','옷을 살짝 조이게'],['중력','처음엔 0도 가능','꿰매는 동안 흘러내림 방지']]},
+  {h:'성공 요령', b:['패턴은 몸에서 5~10cm 떨어뜨려 배치','꿰맨 뒤 프레임에서 형태 적용 → 바느질 끄고 다시 시뮬레이션','허리 같은 곳은 7강의 핀으로 고정','자체 충돌을 켜야 앞뒤판이 겹쳐 꼬이지 않음']}
+ ],
+ steps:['정면 시점에서 평면을 추가해 편집 모드로 들어가, 스커트 앞판 사다리꼴을 만든다 (윗변 짧게, 아랫변 길게)','외곽 정점 수를 정리하고 우클릭 > 세분화로 면을 고르게 나눈다','앞판을 Shift + D로 복제해 Y축으로 옮겨 뒤판을 만든다 (같은 오브젝트 안)','아바타 허리 높이에 맞춰, 앞판은 몸 앞, 뒤판은 몸 뒤에 5~10cm 떨어뜨려 둔다','앞판과 뒤판의 오른쪽 옆선 정점들을 선택하고 우클릭 > Bridge Edge Loops','X > 면만(Only Faces)으로 연결 면을 지우고 선만 남긴다. 왼쪽 옆선도 똑같이 한다','천(Cloth)을 켜고 셰이프 > 바느질(Sewing)을 켠다. 충돌에서 자체 충돌도 켠다','재생해 옆선이 꿰매지며 스커트가 되는지 확인한다','잘 꿰매진 프레임에서 천 모디파이어를 적용하고, 바느질을 끈 새 천 시뮬레이션으로 자연스럽게 늘어뜨린다'],
+ keys:[['Ctrl + J','오브젝트 합치기'],['우클릭 > Bridge Edge Loops','두 선 잇기'],['X > Only Faces','면만 삭제'],['우클릭 > Subdivide','세분화'],['Alt + 클릭','가장자리 루프 선택']],
+ params:[['바느질','켜기','셰이프 패널'],['최대 바느질 힘','0~10','0은 제한 없음'],['자체 충돌','켜기','앞뒤판 꼬임 방지'],['패턴과 몸 거리','5~10cm','처음부터 겹치면 뚫림']],
+ mistakes:['바느질이 안 됨: 앞뒤판이 서로 다른 오브젝트 → Ctrl + J로 합치기','옷이 폭발하듯 튐: 바느질 힘을 낮추고, 패턴이 몸과 겹치지 않았는지 확인','바느질 선이 렌더에 보임: 시뮬레이션 후 적용하고 바느질 선(면 없는 선)을 삭제하거나 병합(M > 거리로)']
+ ,quiz:[
+  {q:'바느질 스프링이 되는 것은?', o:['면만 남긴 부분','면을 지우고 남긴 선','정점 그룹','UV 이음새'], a:1, e:'면 없이 두 패턴을 잇는 선이 바느질 스프링 역할을 합니다.'},
+  {q:'앞판과 뒤판을 바느질하려면 두 패턴은?', o:['서로 다른 오브젝트여야 한다','같은 오브젝트 안에 있어야 한다','다른 컬렉션이어야 한다','상관없다'], a:1, e:'바느질은 같은 메시 안의 선에서만 작동합니다.'},
+  {q:'바느질 설정은 천 패널의 어디에 있나?', o:['충돌','셰이프(Shape)','캐시','필드 가중치'], a:1, e:'천 > 셰이프 패널에 바느질, 핀 그룹, 수축이 있습니다.'}
+ ],
+ task:'앞판·뒤판 2장 패턴으로 A라인 스커트를 바느질해 만드세요. 다음 단계로 소매가 달린 티셔츠(앞판·뒤판·소매 2장) 패턴에 도전합니다.'},
+
+{id:'l07', p:2, t:'핀과 고정: 허리·어깨·커튼', time:'90분',
+ goal:'정점 그룹으로 핀을 걸어 천의 일부를 고정하고, 수축과 압력으로 허리 밴드·부푼 소매를 표현한다.',
+ slides:[
+  {t:'title', h:'핀과 고정', sub:'7강 · 의상 만들기'},
+  {h:'핀(Pin)이란', b:['천의 일부를 움직이지 않게 고정','정점 그룹(Vertex Group)으로 지정','핀 그룹 가중치 1 = 완전 고정, 0 = 자유','커튼 레일, 허리 밴드, 망토 어깨에 사용']},
+  {h:'핀 거는 순서', f:['고정할 점 선택','정점 그룹 만들기','할당(Assign)','천 > 셰이프 > 핀 그룹','재생']},
+  {h:'핀 + 아바타 따라가기', c:[['정적 핀',['그 자리에 고정','커튼, 깃발']],['움직이는 핀',['핀 점이 몸을 따라감','옷을 아바타에 부모로 연결하거나 10강 리깅 사용']]]},
+  {h:'모양을 바꾸는 설정', tb:[['설정','효과','예'],['수축(Shrinking)','천이 줄어 조임','허리 밴드, 소맷부리'],['압력(Pressure)','안에서 부풀림','퍼프 소매, 패딩'],['핀 강성','핀 주변 탄력','어깨선']]},
+  {h:'패딩 재킷 표현 팁', b:['칸마다 압력을 주면 볼록한 퀼팅','스티치 선은 따로 정점 그룹으로 핀 고정','압력은 닫힌 형태일 때 효과가 좋음']}
+ ],
+ steps:['평면을 세분화(자르기 수 30)해 세워서 커튼 모양으로 둔다','편집 모드에서 윗변 정점들을 선택한다','오브젝트 데이터 속성 > 정점 그룹에서 +를 눌러 그룹을 만들고 이름을 pin으로 바꾼 뒤 할당(Assign)을 누른다','천을 켜고 셰이프 > 핀 그룹에 pin을 고른다','바람 효과: Shift + A > 포스 필드 > 바람을 추가하고 재생한다','6강 스커트에서 허리둘레 정점을 핀 그룹으로 지정하고 다시 시뮬레이션한다','셰이프 > 수축 값을 0.02 정도로 올려 허리를 살짝 조인다','(선택) 닫힌 형태의 소매에 압력을 켜고 값을 올려 부푼 소매를 만든다'],
+ keys:[['Ctrl + G','정점 그룹에 할당'],['Shift + A > 포스 필드','바람 등 힘 추가'],['Ctrl + Tab','가중치 페인트 전환(메시 선택 시 모드 메뉴)']],
+ params:[['핀 강성','1(기본)','높을수록 핀 주변이 단단'],['수축','0.01~0.05','너무 크면 천이 찢어지듯 늘어남'],['압력','1~5부터','닫힌 메시에서 사용']],
+ mistakes:['핀이 안 걸림: 정점 그룹에 할당(Assign)을 누르지 않음, 또는 핀 그룹 선택을 빼먹음','핀 경계가 각져 보임: 가중치 페인트로 경계를 부드럽게 칠한다']
+ ,quiz:[
+  {q:'천의 일부를 고정할 때 쓰는 것은?', o:['재질 슬롯','정점 그룹 + 핀 그룹','UV 맵','셰이프 키'], a:1, e:'정점 그룹을 만들어 천 > 셰이프 > 핀 그룹에 지정합니다.'},
+  {q:'퍼프 소매처럼 안에서 부풀리는 설정은?', o:['수축','압력(Pressure)','공기 점성','자체 충돌'], a:1, e:'압력(Pressure)은 닫힌 천을 안에서 밀어 부풀립니다.'}
+ ],
+ task:'바람에 날리는 커튼(핀 고정)과, 허리가 고정된 스커트를 각각 완성하세요.'},
+
+/* ---------------- PART 3 ---------------- */
+{id:'l08', p:3, t:'주름과 디테일: 조각·스티치·단추', time:'120분',
+ goal:'스컬프트 모드의 천 브러시로 주름을 다듬고, 스티치 선과 단추를 만들어 옷의 완성도를 높인다.',
+ slides:[
+  {t:'title', h:'주름과 디테일', sub:'8강 · 디테일과 원단'},
+  {h:'주름을 만드는 두 가지 길', c:[['시뮬레이션 주름',['자연스럽지만 통제가 어려움','전체 실루엣']],['조각(스컬프트) 주름',['원하는 곳에 정확히','팔꿈치, 허리, 겨드랑이']]]},
+  {h:'스컬프트 모드 천 도구', tb:[['도구','쓰임'],['천(Cloth) 브러시','잡아당기면 그 부분만 천처럼 주름'],['천 필터(Cloth Filter)','전체에 중력·팽창 등 천 효과'],['주름(Crease) 브러시','날카로운 접힘 선'],['스무스(Shift)','과한 주름 정리']], n:'천 브러시는 메시 해상도가 충분해야 효과가 납니다. 다중 해상도(Multires) 모디파이어를 먼저 추가하게 하세요.'},
+  {h:'주름이 생기는 곳', b:['관절이 접히는 곳: 팔꿈치 안쪽, 무릎 뒤','당기는 곳: 어깨→가슴, 단추 사이','고정되는 곳: 허리 밴드, 소맷부리 위','중력: 아래로 늘어지는 큰 주름']},
+  {h:'스티치(박음질) 선', f:['가장자리 선 선택','Shift + D 복제 후 P 분리','커브로 변환','지오메트리 노드나 배열로 점선','재질 입히기']},
+  {h:'단추 만들기', b:['원기둥을 납작하게 → 인셋(I)으로 테두리 → 구멍 4개','배열 모디파이어로 일정 간격 반복','커브 모디파이어나 쉬링크랩으로 옷 표면을 따라가게']}
+ ],
+ steps:['완성한 티셔츠를 선택하고 다중 해상도(Multires) 모디파이어를 추가해 세분화를 2~3번 누른다','모드를 스컬프트로 바꾸고 천(Cloth) 브러시를 고른다','팔꿈치 안쪽, 겨드랑이를 짧게 드래그하며 주름을 만든다','Shift를 누른 채 칠해 과한 부분을 부드럽게 한다','편집 모드에서 밑단 가장자리 선을 Alt + 클릭, Shift + D로 복제하고 P로 분리한다','분리한 선을 오브젝트 > 변환 > 커브로 바꾸고, 지오메트리 노드(커브를 점으로 → 인스턴스)나 짧은 원기둥 배열로 박음질 점선을 만든다','원기둥으로 단추를 만들고 배열 모디파이어로 앞섶에 4개를 배치한다'],
+ keys:[['Ctrl + Tab','모드 원형 메뉴'],['F','브러시 크기'],['Shift + F','브러시 강도'],['Shift + 드래그','스무스'],['Ctrl + 드래그','반대 방향'],['I','인셋']],
+ params:[['다중 해상도 단계','2~4','컴퓨터 성능에 따라'],['천 브러시 질량','기본 1','무거우면 큰 주름'],['배열 상대 오프셋','단추 간격에 맞게','Z 방향 등']],
+ mistakes:['천 브러시가 아무 효과 없음: 면 수가 너무 적음 → 다중 해상도 추가','주름이 전부 같은 방향: 실제 당기는 방향을 생각하며 방향을 바꿔 칠한다']
+ ,quiz:[
+  {q:'원하는 위치에만 천처럼 주름을 만드는 스컬프트 도구는?', o:['그랩','천(Cloth) 브러시','인플레이트','마스크'], a:1, e:'천 브러시는 칠한 부분만 천 시뮬레이션처럼 움직입니다.'},
+  {q:'단추를 같은 간격으로 여러 개 놓는 모디파이어는?', o:['미러','배열(Array)','데시메이트','부울'], a:1, e:'배열 모디파이어가 일정 간격으로 복제합니다.'}
+ ],
+ task:'티셔츠에 팔꿈치·허리 주름을 조각하고, 밑단 박음질과 단추 4개를 추가한 디테일 컷을 렌더링하세요.'},
+
+{id:'l09', p:3, t:'UV 펼치기와 원단 재질', time:'120분',
+ goal:'옷의 이음새를 따라 UV를 펼치고, 원단 텍스처와 셰이더로 면·데님·실크 느낌을 표현한다.',
+ slides:[
+  {t:'title', h:'UV 펼치기와 원단 재질', sub:'9강 · 디테일과 원단'},
+  {h:'UV는 옷의 패턴지', b:['3D 표면을 2D로 펼친 지도','실제 옷의 재봉선 = UV 이음새(Seam)','패턴으로 만든 옷(6강)은 이미 평평해서 UV가 쉽다','원단 결 방향을 맞추는 것이 중요']},
+  {h:'UV 펼치기 순서', k:[['2','선 선택 모드'],['재봉선 선택','옆선, 어깨선, 소매 연결'],['Ctrl + E > 이음새 표시','Mark Seam'],['A → U > 펼치기','Unwrap'],['UV 편집기','결 방향 회전·크기 맞추기']]},
+  {h:'원단 재질 만들기 (Principled BSDF)', tb:[['원단','거칠기','특징'],['면','0.7~0.9','무광, 약한 광택(Sheen)'],['데님','0.8~0.9','능직 텍스처 + 노멀 맵'],['실크·새틴','0.2~0.4','광택, 비등방성(Anisotropic)'],['가죽','0.4~0.6','주름 노멀 + 약한 반사'],['벨벳','0.8~1.0','광택(Sheen) 강하게']], n:'Sheen(광택) 값은 천 가장자리에 부드러운 빛을 만들어 원단 느낌을 크게 살립니다.'},
+  {h:'텍스처 3종 세트', f:['베이스 컬러(색·무늬)','노멀 맵(직조 질감)','거칠기 맵(부분 광택)']},
+  {h:'무늬 원단 팁', b:['체크·스트라이프는 UV 결 방향이 맞아야 자연스럽다','이음새에서 무늬가 끊기면 UV 섬을 맞춰 정렬','반복(타일) 크기는 매핑 노드의 배율로 조절','무료 원단 텍스처는 라이선스 확인 후 사용']}
+ ],
+ steps:['티셔츠를 편집 모드, 2(선 선택)로 바꾼다','옆선·어깨선·소매 연결선을 Alt + 클릭으로 선택하고 Ctrl + E > 이음새 표시(Mark Seam)','A로 전체 선택 후 U > 펼치기(Unwrap)','UV 편집 작업 공간으로 가서 앞판·뒤판 섬의 결 방향(세로)이 같도록 R로 회전한다','셰이딩 작업 공간에서 새 재질을 만들고 Principled BSDF의 거칠기 0.8, 광택(Sheen) 가중치를 올린다','이미지 텍스처 노드로 원단 사진을 베이스 컬러에 연결한다','노멀 맵 노드를 추가해 직조 질감을 연결하고 강도를 0.3~1로 조절한다','렌더 미리보기(Z > 렌더링)로 확인한다'],
+ keys:[['Ctrl + E > Mark Seam','이음새 표시'],['U','UV 펼치기 메뉴'],['Z','셰이딩 원형 메뉴'],['Ctrl + T (Node Wrangler)','텍스처 좌표 자동 연결'],['Shift + A','노드 추가']],
+ params:[['거칠기','면 0.8 / 실크 0.3','원단마다 다름'],['광택(Sheen) 가중치','0.3~1','천 가장자리 부드러운 빛'],['노멀 강도','0.3~1','너무 세면 플라스틱 같음']],
+ mistakes:['무늬가 늘어나 보임: UV 섬 비율이 맞지 않음 → 평균 섬 크기(Average Islands Scale)','이음새에서 무늬가 어긋남: 섬을 회전·이동해 무늬 위치를 맞춘다','노드 랭글러 단축키가 안 됨: 환경 설정 > 애드온에서 Node Wrangler 활성화']
+ ,quiz:[
+  {q:'UV 이음새를 표시하는 메뉴는?', o:['Ctrl + E > Mark Seam','Ctrl + F > Seam','U > Seam','M > Seam'], a:0, e:'선 선택 후 Ctrl + E > Mark Seam으로 이음새를 표시합니다.'},
+  {q:'천 가장자리에 부드러운 빛을 줘서 원단 느낌을 살리는 값은?', o:['금속성','광택(Sheen)','방출','투과'], a:1, e:'Sheen은 천·벨벳 같은 섬유 표면의 반사를 흉내 냅니다.'}
+ ],
+ task:'같은 티셔츠에 면, 데님, 실크 재질을 각각 입혀 3장의 비교 렌더를 만드세요.'},
+
+/* ---------------- PART 4 ---------------- */
+{id:'l10', p:4, t:'리깅과 애니메이션: 움직이는 옷', time:'150분',
+ goal:'아바타에 아마추어(뼈대)를 연결해 움직이고, 옷이 몸을 따라 움직이며 천 시뮬레이션되도록 만든다.',
+ slides:[
+  {t:'title', h:'리깅과 애니메이션', sub:'10강 · 심화'},
+  {h:'움직이는 옷의 두 방식', c:[['옷도 뼈대에 연결',['가볍고 빠름','몸에 딱 붙는 옷, 게임용']],['몸만 움직이고 옷은 시뮬레이션',['자연스러운 흔들림','치마, 망토, 헐렁한 옷']]]},
+  {h:'아마추어 연결', k:[['Shift + A > 아마추어','뼈대 추가 (또는 Rigify 메타릭)'],['아바타 → 아마추어 순서로 선택','Shift + 클릭'],['Ctrl + P > 자동 가중치','With Automatic Weights'],['Ctrl + Tab','포즈 모드']]},
+  {h:'옷에 몸의 가중치 옮기기', b:['데이터 전송(Data Transfer) 모디파이어','소스 = 아바타, 정점 데이터 > 정점 그룹','옷이 몸과 같은 방식으로 뼈대를 따라감','몸에 붙는 상의는 이 방식만으로도 충분']},
+  {h:'시뮬레이션 애니메이션 요령', tb:[['요령','이유'],['1~20프레임은 T포즈 유지','천이 먼저 자리 잡게'],['20프레임부터 동작 시작','갑작스러운 움직임 방지'],['충돌은 몸에, 천은 옷에','기본 설정 동일'],['허리·어깨는 핀 + 뼈대','옷이 흘러내리지 않게']], n:'동작이 너무 빠르면 천이 몸을 뚫습니다. 품질 단계를 올리거나 동작을 느리게 하도록 안내하세요.'},
+  {h:'작업 흐름', f:['뼈대 연결','포즈·키프레임','옷 가중치 전송','천 시뮬레이션','굽기·렌더']}
+ ],
+ steps:['Shift + A > 아마추어로 뼈대를 추가하거나, Rigify 애드온을 켜고 인체 메타릭을 추가해 아바타에 맞춘다','아바타를 클릭하고 Shift + 클릭으로 아마추어를 선택한 뒤 Ctrl + P > 자동 가중치로 연결한다','아마추어를 선택하고 Ctrl + Tab으로 포즈 모드에 들어가 팔을 R로 돌려 본다','1프레임에서 T포즈로 I(키프레임 삽입), 20프레임 T포즈, 60프레임 팔 내린 포즈를 키프레임으로 저장한다','몸에 붙는 상의: 데이터 전송 모디파이어로 아바타의 정점 그룹을 옮기고 아마추어 모디파이어를 추가한다','헐렁한 치마: 허리 정점을 핀 그룹으로, 옷을 아마추어의 골반 뼈에 연결한 뒤 천 시뮬레이션을 켠다','캐시 프레임 범위를 애니메이션 길이에 맞추고 굽기(Bake)한다'],
+ keys:[['Ctrl + P','부모 연결'],['Ctrl + Tab','포즈 모드'],['I','키프레임 삽입'],['Alt + R / Alt + G','포즈 회전/위치 초기화'],['Space','재생']],
+ params:[['정착 프레임','1~20','천이 자리 잡는 시간'],['캐시 끝 프레임','애니메이션 길이와 같게','캐시 패널'],['품질 단계','10 이상','빠른 동작일 때']],
+ mistakes:['옷이 몸과 따로 움직임: 옷에 아마추어 모디파이어가 없거나, 정점 그룹 이름이 뼈 이름과 다름','첫 프레임에서 천이 튐: 정착 프레임 없이 바로 움직임 → 앞에 20프레임 정지 구간 추가','시뮬레이션이 동작보다 늦음: 아마추어 모디파이어가 천 모디파이어보다 위에 있어야 함']
+ ,quiz:[
+  {q:'아바타를 뼈대에 자동 가중치로 연결하는 메뉴는?', o:['Ctrl + J','Ctrl + P > With Automatic Weights','Ctrl + A > Armature','Shift + P'], a:1, e:'메시 → 아마추어 순으로 선택 후 Ctrl + P > 자동 가중치입니다.'},
+  {q:'몸의 정점 그룹을 옷으로 옮겨 주는 모디파이어는?', o:['데이터 전송(Data Transfer)','쉬링크랩','미러','용접'], a:0, e:'데이터 전송 모디파이어로 가중치를 복사합니다.'},
+  {q:'천 시뮬레이션 애니메이션에서 처음 20프레임 정도 정지 포즈를 두는 이유는?', o:['렌더가 빨라서','천이 먼저 자리 잡게 하려고','파일 크기를 줄이려고','필수 규칙이라서'], a:1, e:'천이 몸 위에 안정적으로 자리 잡은 뒤 움직여야 튀거나 뚫리지 않습니다.'}
+ ],
+ task:'아바타가 팔을 내리며 한 바퀴 도는 3초 애니메이션을 만들고, 치마가 흔들리는 장면을 굽기해 영상으로 렌더링하세요.'},
+
+{id:'l11', p:4, t:'겹쳐 입기와 문제 해결', time:'120분',
+ goal:'셔츠 위 재킷처럼 여러 벌을 겹쳐 입히고, 뚫림·떨림·폭발 같은 시뮬레이션 문제를 진단해 해결한다.',
+ slides:[
+  {t:'title', h:'겹쳐 입기와 문제 해결', sub:'11강 · 심화'},
+  {h:'겹쳐 입기 원칙', f:['안쪽 옷 먼저','시뮬레이션 후 형태 고정','고정된 안쪽 옷 = 충돌체','바깥 옷 시뮬레이션']},
+  {h:'겹친 옷을 따라 움직이게', b:['서피스 디폼(Surface Deform): 바깥 옷을 안쪽 옷 표면에 묶기','바인드(Bind)는 둘 다 기본 포즈일 때','몸이 움직이면 묶인 옷도 함께 변형','시뮬레이션 없이도 겹쳐 입기 가능']},
+  {h:'증상별 해결표', tb:[['증상','먼저 해 볼 것'],['천이 몸을 뚫음','품질 단계↑, 충돌 거리↑, 몸 두께↑'],['천이 떨림','품질↑, 감쇠(Damping)↑, 면 크기 고르게'],['폭발하듯 튐','처음부터 겹친 부분 제거, 바느질 힘↓'],['너무 고무 같음','장력·굽힘 강성↑, 프리셋 변경'],['자기끼리 꼬임','자체 충돌 켜기, 거리↑']], n:'수강생이 막히면 이 표를 함께 보며 한 번에 하나씩만 바꾸게 하세요.'},
+  {h:'시뮬레이션 후 정리', b:['형태를 적용한 뒤 솔리디파이로 두께','작은 뚫림은 쉬링크랩/Alt + S로 정리','교정 스무스(Corrective Smooth)로 거친 면 정리','보이지 않는 안쪽 몸 부위는 숨기거나 삭제해 뚫림 감추기']},
+  {h:'디버깅 습관', b:['한 번에 설정 하나만 바꾸기','짧은 프레임 범위로 빠르게 테스트','저장 파일을 버전별로 (v01, v02)','시뮬레이션 전 Ctrl + A로 배율 확인']}
+ ],
+ steps:['6강 티셔츠를 시뮬레이션 후 형태 적용(Apply)하고, 물리 > 충돌을 켜 충돌체로 만든다','재킷 패턴을 티셔츠보다 1~2cm 바깥에 배치하고 바느질로 만든다','재킷의 충돌 거리를 0.01 이상으로 두고 시뮬레이션한다','뚫림이 보이면 품질 단계를 10, 15로 올려 비교한다','형태를 적용한 뒤 솔리디파이, 교정 스무스를 추가해 정리한다','움직이는 장면: 재킷에 서피스 디폼 모디파이어를 추가해 대상=티셔츠로 두고 바인드한다','증상별 해결표를 보며 일부러 문제를 만들고(예: 품질 2) 해결해 본다'],
+ keys:[['Alt + S','부풀리기'],['Ctrl + A','적용'],['H','숨기기'],['Alt + Z','X-레이(겹친 부분 보기)']],
+ params:[['바깥 옷 간격','1~2cm','안쪽 옷과 거리'],['감쇠(Damping)','기본 → 조금씩↑','떨림 감소'],['교정 스무스 반복','5~10','표면 정리']],
+ mistakes:['서피스 디폼 바인드 실패: 두 옷의 위치가 너무 멀거나 대상 메시가 바뀜 → 다시 바인드','안쪽 옷이 바깥 옷을 뚫음: 렌더에 보이지 않는 안쪽 부분은 삭제가 가장 확실']
+ ,quiz:[
+  {q:'겹쳐 입힐 때 바깥 옷을 안쪽 옷 표면에 묶어 함께 움직이게 하는 모디파이어는?', o:['서피스 디폼','배열','캐스트','리메시'], a:0, e:'서피스 디폼(Surface Deform)은 대상 표면의 변형을 그대로 따라갑니다.'},
+  {q:'천이 미세하게 떨릴 때 시도할 것으로 알맞지 않은 것은?', o:['품질 단계 올리기','감쇠 올리기','면 크기 고르게','충돌 끄기'], a:3, e:'충돌을 끄면 몸을 통과해 버립니다. 나머지가 떨림 해결 방법입니다.'}
+ ],
+ task:'셔츠 위에 재킷을 겹쳐 입힌 정지 컷을 완성하고, 해결한 문제 2가지를 전후 스크린샷과 함께 정리하세요.'},
+
+{id:'l12', p:4, t:'조명·카메라·렌더링과 포트폴리오', time:'90분',
+ goal:'의상이 돋보이는 조명과 카메라를 세팅하고, 턴테이블 영상과 포트폴리오 이미지를 렌더링한다.',
+ slides:[
+  {t:'title', h:'렌더링과 포트폴리오', sub:'12강 · 심화'},
+  {h:'렌더 엔진 고르기', c:[['EEVEE',['빠름, 미리보기·영상','턴테이블 여러 장에 유리']],['Cycles',['느리지만 사실적','최종 대표 이미지']]]},
+  {h:'의상 촬영 조명 (3점 조명)', tb:[['조명','위치','역할'],['키 라이트','앞 45도 위','주 조명, 주름 그림자'],['필 라이트','반대편','그림자 부드럽게'],['림 라이트','뒤쪽 위','실루엣 테두리 강조'],['HDRI','환경','자연스러운 반사']], n:'주름은 측면 조명에서 가장 잘 보입니다. 정면 조명만 쓰면 옷이 평평해 보입니다.'},
+  {h:'카메라 설정', b:['초점 거리 50~85mm: 왜곡 적은 인물 느낌','전신은 세로 구도(예 1080×1350)','배경은 단색 또는 그라데이션 – 옷에 집중','카메라 > 카메라 시점 맞추기: Ctrl + Alt + Numpad 0']},
+  {h:'턴테이블 만들기', f:['빈 오브젝트(Empty) 추가','카메라를 Empty의 자식으로','0프레임 Z회전 0°','마지막 프레임 360°','선형 보간으로 일정 속도']},
+  {h:'포트폴리오 구성', b:['대표 컷: 전신 정면 + 3/4 측면','디테일 컷: 단추, 박음질, 원단 질감','과정 컷: 패턴 → 시뮬레이션 → 완성','와이어프레임 컷: 토폴로지 실력 보여 주기','턴테이블 영상 10초']}
+ ],
+ steps:['월드 속성에서 HDRI 이미지를 환경 텍스처로 연결하거나 단색 배경을 설정한다','영역 조명 3개로 키·필·림 라이트를 배치한다','원하는 시점에서 Ctrl + Alt + Numpad 0으로 카메라를 맞추고 초점 거리를 70mm로 한다','출력 속성에서 해상도를 1080×1350으로 정한다','F12로 Cycles 대표 컷을 렌더링하고 이미지로 저장한다','Empty를 추가하고 카메라를 Ctrl + P로 자식 연결, Empty 회전 Z에 1프레임 0°, 마지막 프레임 360° 키프레임을 넣는다','그래프 편집기에서 보간을 선형(T > Linear)으로 바꾸고 EEVEE로 턴테이블 영상을 렌더링한다'],
+ keys:[['F12','이미지 렌더'],['Ctrl + F12','애니메이션 렌더'],['Ctrl + Alt + Numpad 0','현재 시점에 카메라 맞추기'],['Numpad 0','카메라 시점'],['T (그래프 편집기)','보간 방식']],
+ params:[['초점 거리','50~85mm','왜곡 적은 인물 촬영'],['Cycles 샘플','128~512 + 디노이즈','노이즈와 시간 균형'],['턴테이블 길이','240프레임(24fps 10초)','일정 속도']],
+ mistakes:['렌더가 검게 나옴: 카메라가 없거나 조명이 꺼짐, 월드 강도 0','턴테이블이 처음과 끝에서 느려짐: 보간이 베지어 → 선형으로 변경']
+ ,quiz:[
+  {q:'옷의 주름을 가장 잘 드러내는 조명 방향은?', o:['정면','측면(45도 이상)','바로 아래','조명 없음'], a:1, e:'측면에서 비추면 주름의 높낮이에 그림자가 생겨 입체감이 살아납니다.'},
+  {q:'턴테이블이 일정한 속도로 돌게 하려면 보간을?', o:['베지어','선형(Linear)','상수(Constant)','바운스'], a:1, e:'선형 보간은 시작과 끝에서 감속하지 않습니다.'}
+ ],
+ task:'완성한 의상의 대표 컷 2장, 디테일 컷 2장, 10초 턴테이블 영상을 포트폴리오 형식으로 정리하세요.'},
+
+{id:'l13', p:4, t:'게임·메타버스용 최적화', time:'120분',
+ goal:'고해상도 의상을 가벼운 저해상도 모델로 다시 만들고(리토폴로지), 주름을 노멀 맵으로 구워 게임 엔진에서 쓸 수 있게 한다.',
+ slides:[
+  {t:'title', h:'게임·메타버스용 최적화', sub:'13강 · 심화'},
+  {h:'왜 최적화가 필요할까', c:[['고해상도 의상',['수십만 면','렌더용, 주름이 실제 형태']],['저해상도 의상',['수천 면','게임·실시간용, 주름은 노멀 맵으로']]]},
+  {h:'최적화 흐름', f:['고해상도 완성','리토폴로지','UV 펼치기','노멀 맵 굽기','내보내기(FBX/glTF)']},
+  {h:'리토폴로지 방법', tb:[['방법','특징'],['데시메이트 모디파이어','가장 빠름, 삼각형이 많고 거칢'],['리메시(Voxel/Quad)','고른 면, 디테일 손실'],['직접 리토폴로지','스냅(면에 붙이기) + 쉬링크랩, 가장 깔끔'],['외부 애드온','유료 자동 쿼드 리메셔 등']], n:'실무에서는 의상의 큰 흐름을 따라 직접 면을 까는 방법을 많이 씁니다. 시간 여유에 따라 데시메이트로 시작해도 됩니다.'},
+  {h:'노멀 맵 굽기 (Cycles)', k:[['고해상도 → 저해상도 순 선택','저해상도가 활성'],['저해상도 재질에 빈 이미지 노드','선택된 상태로 두기'],['렌더 속성 > 굽기','유형: 노멀'],['선택→활성(Selected to Active)','케이지 거리 조절'],['굽기 후 이미지 저장','잊지 말기!']]},
+  {h:'내보내기 체크', b:['배율 적용, 원점 확인','면 수 목표 정하기 (플랫폼 규정 확인)','텍스처 해상도 1K~2K','FBX는 게임 엔진, glTF는 웹·메타버스에 많이 사용','뼈대와 가중치 함께 내보내기']}
+ ],
+ steps:['완성된 고해상도 티셔츠를 복제(Shift + D)하고 이름을 T-shirt_low로 바꾼다','복제본에 데시메이트 모디파이어(비율 0.1)를 걸거나, 스냅(면)과 쉬링크랩으로 직접 면을 깔아 리토폴로지한다','저해상도 모델에 이음새를 넣고 UV를 펼친다','저해상도 재질에 이미지 텍스처 노드를 추가해 새 이미지(2048)를 만들고 선택해 둔다','렌더 엔진을 Cycles로 바꾸고, 고해상도 → 저해상도 순으로 선택한다','굽기 패널에서 유형=노멀, 선택→활성 체크, 돌출(Extrusion)/케이지 거리를 0.01부터 조절해 굽기','이미지 > 저장으로 노멀 맵을 저장하고, 노멀 맵 노드로 연결해 결과를 확인한다','파일 > 내보내기 > FBX 또는 glTF로 내보낸다'],
+ keys:[['Shift + Tab','스냅 켜기/끄기'],['Shift + D','복제'],['Ctrl + A','적용'],['Alt + Shift + S (이미지 편집기)','이미지 다른 이름 저장']],
+ params:[['데시메이트 비율','0.05~0.2','목표 면 수에 맞게'],['노멀 맵 해상도','1K~2K','플랫폼 규정 확인'],['굽기 돌출 거리','0.005~0.03','검은 얼룩이 생기면 조절']],
+ mistakes:['노멀 맵에 검은 얼룩: 돌출/케이지 거리가 너무 작음 → 조금씩 키운다','구운 이미지가 사라짐: 굽기 후 이미지를 따로 저장하지 않음','게임 엔진에서 옷이 안쪽이 안 보임: 법선 방향 확인, 필요하면 양면 재질']
+ ,quiz:[
+  {q:'고해상도 주름을 저해상도 모델에 입히는 텍스처는?', o:['베이스 컬러','노멀 맵','알파 맵','방출 맵'], a:1, e:'노멀 맵은 표면의 높낮이 정보를 빛 계산으로 흉내 냅니다.'},
+  {q:'노멀 맵을 구울 때 선택 순서는?', o:['저해상도 → 고해상도','고해상도 → 저해상도(활성)','하나만 선택','상관없음'], a:1, e:'선택→활성 굽기는 마지막에 선택한 활성 오브젝트(저해상도)에 굽습니다.'}
+ ],
+ task:'티셔츠를 5,000면 이하로 최적화하고 노멀 맵을 구워, 고해상도와 저해상도 비교 이미지를 만드세요.'}
+];
+
+const TROUBLE = [
+ {s:'천이 몸(아바타)을 뚫고 지나간다', f:['품질 단계를 10~15로 올린다','천의 충돌 거리와 아바타 충돌의 두께 외부를 키운다','아바타 배율이 적용(Ctrl + A)되었는지 확인','동작이 너무 빠르면 프레임을 늘려 느리게']},
+ {s:'재생해도 천이 움직이지 않는다', f:['시작 프레임(1)에서 재생했는지 확인','캐시가 이미 구워져 있으면 굽기 삭제','천 모디파이어가 켜져 있는지(뷰포트 아이콘) 확인','핀 그룹에 전체가 들어가 있지 않은지 확인']},
+ {s:'천이 폭발하듯 튀거나 찢어진다', f:['시작할 때 천과 몸이 겹쳐 있지 않게 떨어뜨린다','바느질 힘(Max Sewing Force)을 낮춘다','수축 값이 너무 크지 않은지 확인','면 크기가 극단적으로 다른 곳을 정리']},
+ {s:'천이 계속 미세하게 떨린다', f:['품질 단계와 충돌 품질을 올린다','감쇠(Damping) 값을 조금 올린다','자체 충돌 거리를 키운다']},
+ {s:'옷이 고무처럼 너무 늘어난다', f:['장력·압축 강성을 올린다','프리셋을 Cotton이나 Denim으로 바꿔 본다','정점 질량을 줄인다']},
+ {s:'바느질이 되지 않는다', f:['앞판과 뒤판이 같은 오브젝트인지 확인(Ctrl + J)','셰이프 > 바느질이 켜져 있는지 확인','연결 선만 남기고 면은 지웠는지 확인']},
+ {s:'옷끼리 서로 뚫고 꼬인다', f:['자체 충돌을 켠다','겹쳐 입을 때는 안쪽 옷을 먼저 고정하고 충돌체로 만든다','바깥 옷을 1~2cm 떨어뜨려 시작']},
+ {s:'시뮬레이션이 너무 느리다', f:['충돌용 저해상도 대리 아바타를 쓴다','천의 면 수를 줄이고 시뮬레이션 후 서브디비전으로 부드럽게','솔리디파이·서브디비전은 천 모디파이어 아래로','프레임 범위를 짧게 테스트']},
+ {s:'솔리디파이 후 옷 가장자리가 이상하다', f:['솔리디파이를 천 모디파이어 아래에 둔다','오프셋 방향(-1/1)을 바꿔 본다','고른 두께(Even Thickness) 옵션을 켠다']},
+ {s:'옷이 캐릭터 동작을 따라가지 않는다', f:['옷에 아마추어 모디파이어가 있는지 확인','정점 그룹 이름이 뼈 이름과 같은지 확인(데이터 전송 사용)','아마추어 모디파이어가 천 모디파이어보다 위에 있는지 확인']},
+ {s:'무늬 원단이 늘어나거나 이음새에서 어긋난다', f:['UV > 평균 섬 크기(Average Islands Scale)','섬을 회전해 결 방향을 맞춘다','이음새 위치를 실제 재봉선에 맞게 다시 표시']},
+ {s:'노멀 맵에 검은 얼룩이 생긴다', f:['굽기 돌출(케이지) 거리를 키운다','고해상도와 저해상도 위치가 같은지 확인','저해상도 법선 방향 확인(Shift + N)']}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LM=Object.fromEntries(LESSONS.map((l,i)=>[l.id,Object.assign(l,{i})]));
+const SHIRT='M60 20 L20 50 L35 95 L55 86 L55 190 L145 190 L145 86 L165 95 L180 50 L140 20 Q100 52 60 20 Z';
+const DECO=`<svg class="deco" viewBox="0 0 200 210" aria-hidden="true"><defs><clipPath id="cp"><path d="${SHIRT}"/></clipPath></defs>
+<g clip-path="url(#cp)" stroke="#ff6a3d" stroke-opacity=".35" stroke-width=".8">${Array.from({length:21},(_,i)=>`<line x1="${i*10}" y1="0" x2="${i*10+18}" y2="210"/><line x1="0" y1="${i*10+8}" x2="200" y2="${i*10}"/>`).join('')}</g>
+<path d="${SHIRT}" fill="none" stroke="#ff6a3d" stroke-width="2.4"/><path d="M62 178 L138 178" stroke="#3fb6a8" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M78 30 Q100 46 122 30" stroke="#3fb6a8" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/></svg>`;
+
+/* ---------- storage ---------- */
+const LK='bcc-v1';
+let S={done:{},st:{},qz:{},last:null};
+let doc=null;
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+(()=>{const d=lsGet(LK);if(d)S=Object.assign(S,d)})();
+let svT=null,saving=Promise.resolve();
+function save(){lsSet(LK,S);if(!doc)return;clearTimeout(svT);svT=setTimeout(()=>{const body=JSON.parse(JSON.stringify(S));saving=saving.then(()=>doc.set(body)).catch(()=>{})},800)}
+async function initDb(){if(!window.claude||!claude.use)return;
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/progress');
+ let snap;try{snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))])}catch(e){return}
+ if(!snap.exists&&snap.metadata.fromCache)return;
+ doc=ref;
+ if(snap.exists){const d=snap.data();S={done:{...(d.done||{})},st:JSON.parse(JSON.stringify(d.st||{})),qz:JSON.parse(JSON.stringify(d.qz||{})),last:d.last||null};lsSet(LK,S);route()}
+ else if(Object.keys(S.done).length||Object.keys(S.st).length||Object.keys(S.qz).length)save();
+}
+
+/* ---------- helpers ---------- */
+function kbdify(k){return esc(k).split(' + ').map(x=>`<kbd>${x}</kbd>`).join('+')}
+function lessonStats(l){const st=S.st[l.id]||{};const steps=Object.keys(st).filter(k=>st[k]).length;
+ const qz=S.qz[l.id]||{};const ans=Object.keys(qz).length;const right=l.quiz.filter((q,i)=>qz[i]===q.a).length;
+ return {steps,ans,right,done:!!S.done[l.id]}}
+
+/* ---------- slide rendering ---------- */
+function slideHTML(l,s,idx,total){
+ let inner='';
+ if(s.t==='title')inner=`<div class="sin stitle">${DECO}<div class="sub">${esc(s.sub)}</div><div class="big">${esc(s.h)}</div><div style="font-size:2.1cqw;color:var(--slsub);margin-top:2cqw;max-width:56cqw">${esc(l.goal)}</div></div>`;
+ else{
+  let body='';
+  if(s.b)body=`<ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  else if(s.tb)body=`<table><thead><tr>${s.tb[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${s.tb.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  else if(s.k)body=`<div class="skeys">${s.k.map(([k,d])=>`<div><b>${esc(k)}</b><span>${esc(d)}</span></div>`).join('')}</div>`;
+  else if(s.f)body=`<div class="sflow">${s.f.map((x,i)=>`${i?'<i>→</i>':''}<div><small>STEP ${i+1}</small>${esc(x)}</div>`).join('')}</div>`;
+  else if(s.c)body=`<div class="scmp">${s.c.map(([t,a])=>`<div><b>${esc(t)}</b><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  inner=`<div class="sin"><div class="sh">${esc(s.h)}</div>${body}</div>`;
+ }
+ return `<div class="slide">${inner}<div class="sfoot"><span>${esc(String(l.i+1).padStart(2,'0'))}강 · ${esc(l.t)}</span><span>${idx+1} / ${total}</span></div></div>`;
+}
+
+/* ---------- views ---------- */
+let cur={v:'home',l:null,tab:'slides',s:0,openTr:null};
+function setNav(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function route(){const h=location.hash.slice(1);
+ if(h.startsWith('l')&&LM[h.split('/')[0]]){const [id,tab]=h.split('/');if(cur.l!==id){cur.s=0}cur.v='lesson';cur.l=id;cur.tab=['slides','practice','ref','quiz'].includes(tab)?tab:'slides';S.last=id;save()}
+ else if(h==='keys'||h==='trouble')cur.v=h;else cur.v='home';
+ setNav(cur.v==='lesson'?'':cur.v);render();}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function render(){const m=$('#main');
+ if(cur.v==='home')m.innerHTML=homeHTML();
+ else if(cur.v==='lesson')m.innerHTML=lessonHTML();
+ else if(cur.v==='keys')m.innerHTML=keysHTML();
+ else m.innerHTML=troubleHTML();
+ if(cur.v==='keys'||cur.v==='trouble'){const i=$('#srch');i&&i.addEventListener('input',()=>{filterList(i.value)})}
+}
+function homeHTML(){
+ const total=LESSONS.length,done=LESSONS.filter(l=>S.done[l.id]).length,pct=Math.round(done/total*100);
+ const last=S.last&&LM[S.last];
+ return `<div class="card hero"><div><h1>블렌더로 3D 의상 만들기</h1><div class="muted">블렌더만으로 옷을 모델링하고 천 시뮬레이션으로 주름을 만들고, 원단 재질과 렌더링, 게임용 최적화까지. 입문부터 심화까지 ${total}강 과정이에요. 강의마다 <b>슬라이드</b>(수업용 발표 모드), <b>실습 따라하기</b>, <b>단축키·설정값</b>, <b>퀴즈·과제</b>가 있어요.</div>
+ <div class="muted" style="margin-top:6px">블렌더 4.2 LTS 이상 기준. 메뉴 이름과 위치는 버전에 따라 조금 다를 수 있어요.</div></div>
+ <div><div class="ring"><div style="flex:1"><div class="muted">내 진도</div><b style="font-size:22px">${done} / ${total}강 완료</b><div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div></div></div>
+ <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${last?`<button class="btn p" data-go="${last.id}">이어서: ${esc(last.t)}</button>`:`<button class="btn p" data-go="l01">1강부터 시작</button>`}</div></div></div>
+ ${PARTS.map(p=>{const ls=LESSONS.filter(l=>l.p===p.id);const pd=ls.filter(l=>S.done[l.id]).length;
+  return `<div class="part"><b>PART ${p.id}</b><span>${esc(p.t)}</span><span class="muted">${esc(p.d)} · ${pd}/${ls.length}</span></div>
+  <div class="lgrid">${ls.map(l=>{const st=lessonStats(l);return `<button class="lc" data-go="${l.id}"><span class="no">${String(l.i+1).padStart(2,'0')}강 · ${esc(l.time)}</span><span class="tt">${esc(l.t)}</span><span class="muted">${esc(l.goal)}</span>
+  <span class="st">${st.done?'<span class="pill ok">완료</span>':''}<span class="pill">슬라이드 ${l.slides.length}</span><span class="pill">실습 ${st.steps}/${l.steps.length}</span><span class="pill">퀴즈 ${st.right}/${l.quiz.length}</span></span></button>`}).join('')}</div>`}).join('')}`;
+}
+function lessonHTML(){const l=LM[cur.l];const st=lessonStats(l);
+ const T=[['slides','슬라이드'],['practice','실습 따라하기'],['ref','단축키·설정값'],['quiz','퀴즈·과제']];
+ let body='';
+ if(cur.tab==='slides'){const s=l.slides[cur.s];
+  body=`<div class="deck"><div><div id="slide-wrap">${slideHTML(l,s,cur.s,l.slides.length)}</div>
+   <div class="sctl"><button class="btn" data-sl="-1" ${cur.s?'':'disabled'}>이전</button><button class="btn" data-sl="1" ${cur.s<l.slides.length-1?'':'disabled'}>다음</button><span class="muted">${cur.s+1} / ${l.slides.length} · ← → 키로 넘기기</span><span class="sp" style="flex:1"></span><button class="btn p" id="present-go">발표 모드로 크게 보기</button></div>
+   ${s.n?`<div class="note"><b>강사 노트</b> ${esc(s.n)}</div>`:''}</div>
+   <div class="thumbs">${l.slides.map((x,i)=>`<button class="th${i===cur.s?' on':''}" data-sj="${i}">${i+1}. ${esc(x.h)}</button>`).join('')}</div></div>`;}
+ else if(cur.tab==='practice'){const sd=S.st[l.id]||{};
+  body=`<div class="card"><h2>실습 따라하기</h2><div class="muted">한 단계씩 블렌더에서 따라 하고 체크하세요. 진도는 자동 저장돼요.</div>
+  ${l.steps.map((x,i)=>`<label class="step${sd[i]?' done':''}"><input type="checkbox" data-step="${i}"${sd[i]?' checked':''}><span class="n">${i+1}</span><span>${esc(x)}</span></label>`).join('')}</div>
+  <div class="card"><h3>자주 하는 실수</h3>${l.mistakes.map(x=>`<div class="warn">${esc(x)}</div>`).join('')}</div>`;}
+ else if(cur.tab==='ref'){
+  body=`<div class="card"><h2>이 강의의 단축키</h2><table class="t"><thead><tr><th style="width:45%">키</th><th>기능</th></tr></thead><tbody>${l.keys.map(([k,d])=>`<tr><td>${kbdify(k)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div>
+  ${l.params?`<div class="card"><h2>권장 설정값</h2><div class="muted">처음 시도할 값이에요. 장면 크기와 원하는 느낌에 따라 조절하세요.</div><table class="t" style="margin-top:6px"><thead><tr><th>설정</th><th>시작 값</th><th>메모</th></tr></thead><tbody>${l.params.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}`;}
+ else{const qz=S.qz[l.id]||{};
+  body=`<div class="card"><h2>퀴즈</h2><div class="muted">${st.right} / ${l.quiz.length} 정답 ${st.ans?`<button class="btn sm" id="qz-reset" style="margin-left:6px">다시 풀기</button>`:''}</div>
+  ${l.quiz.map((q,qi)=>{const a=qz[qi];const answered=a!=null;return `<div class="q"><b>Q${qi+1}. ${esc(q.q)}</b><div class="opts">${q.o.map((o,oi)=>`<button class="opt${answered&&oi===q.a?' right':''}${answered&&oi===a&&a!==q.a?' wrong':''}" data-q="${qi}" data-o="${oi}" ${answered?'disabled':''}>${'①②③④'[oi]} ${esc(o)}</button>`).join('')}</div>${answered?`<div class="exp ${a===q.a?'':'muted'}"><b style="color:${a===q.a?'var(--ok)':'var(--bad)'}">${a===q.a?'정답':'오답'}</b> · ${esc(q.e)}</div>`:''}</div>`}).join('')}
+  <div class="task"><h3>과제</h3>${esc(l.task)}</div></div>`;}
+ const prev=LESSONS[l.i-1],next=LESSONS[l.i+1];
+ return `<div class="lhead"><div><div class="muted">PART ${l.p} · ${esc(PARTS[l.p-1].t)} · ${String(l.i+1).padStart(2,'0')}강 · ${esc(l.time)}</div><h1>${esc(l.t)}</h1><div>${esc(l.goal)}</div></div>
+ <div><button class="btn${st.done?'':' p'}" id="done-tg">${st.done?'완료 취소':'이 강의 완료'}</button></div></div>
+ <div class="tabs">${T.map(([k,n])=>`<button class="tab${cur.tab===k?' on':''}" data-tab="${k}">${n}</button>`).join('')}</div>
+ ${body}
+ <div class="nav2">${prev?`<button class="btn" data-go="${prev.id}">← ${esc(prev.t)}</button>`:'<span></span>'}${next?`<button class="btn" data-go="${next.id}">${esc(next.t)} →</button>`:''}</div>`;
+}
+function keysHTML(){const seen=new Map();
+ LESSONS.forEach(l=>l.keys.forEach(([k,d])=>{const key=k+'|'+d;if(!seen.has(key))seen.set(key,{k,d,ls:[]});seen.get(key).ls.push(l)}));
+ return `<h1>단축키 사전</h1><div class="muted" style="margin-bottom:10px">모든 강의에 나온 단축키를 모았어요. 키나 기능 이름으로 찾아보세요.</div>
+ <input class="srch" id="srch" placeholder="예: 루프, Ctrl, 굽기, 복제" aria-label="단축키 검색">
+ <div class="card"><table class="t"><thead><tr><th style="width:38%">키</th><th>기능</th><th style="width:28%">나온 강의</th></tr></thead><tbody>${[...seen.values()].map(x=>`<tr class="fi" data-s="${esc((x.k+' '+x.d).toLowerCase())}"><td>${kbdify(x.k)}</td><td>${esc(x.d)}</td><td>${x.ls.map(l=>`<a href="#${l.id}/ref">${l.i+1}강</a>`).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function troubleHTML(){
+ return `<h1>문제 해결</h1><div class="muted" style="margin-bottom:10px">천 시뮬레이션에서 자주 막히는 증상과 해결 순서예요. 한 번에 하나씩만 바꿔 보세요.</div>
+ <input class="srch" id="srch" placeholder="예: 뚫림, 떨림, 바느질, 노멀" aria-label="증상 검색">
+ <div class="card">${TROUBLE.map((t,i)=>`<div class="tr fi" data-s="${esc((t.s+' '+t.f.join(' ')).toLowerCase())}"><button data-tr="${i}" aria-expanded="${cur.openTr===i}">${cur.openTr===i?'▾':'▸'} ${esc(t.s)}</button>${cur.openTr===i?`<ol>${t.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</div>`).join('')}</div>`;
+}
+function filterList(q){q=q.trim().toLowerCase();document.querySelectorAll('.fi').forEach(r=>r.classList.toggle('hide',!!q&&!r.dataset.s.includes(q)))}
+
+/* ---------- events ---------- */
+$('#main').addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
+ if(d.go){go(d.go);window.scrollTo(0,0);return}
+ if(d.tab){go(cur.l+'/'+d.tab);return}
+ if(d.sl){moveSlide(+d.sl);return}
+ if(d.sj){cur.s=+d.sj;render();return}
+ if(b.id==='present-go'){openPresent();return}
+ if(b.id==='done-tg'){S.done[cur.l]?delete S.done[cur.l]:S.done[cur.l]=Date.now();save();render();return}
+ if(d.q!=null){const l=LM[cur.l];(S.qz[l.id]=S.qz[l.id]||{})[d.q]=+d.o;save();render();return}
+ if(b.id==='qz-reset'){delete S.qz[cur.l];save();render();return}
+ if(d.tr!=null){cur.openTr=cur.openTr===+d.tr?null:+d.tr;const q=$('#srch').value;render();$('#srch').value=q;filterList(q);return}
+});
+$('#main').addEventListener('change',e=>{const t=e.target;if(t.dataset.step==null)return;const l=LM[cur.l];const m=S.st[l.id]=S.st[l.id]||{};
+ if(t.checked)m[t.dataset.step]=true;else delete m[t.dataset.step];
+ if(l.steps.every((x,i)=>m[i])&&!S.done[l.id])S.done[l.id]=Date.now();
+ save();t.closest('.step').classList.toggle('done',t.checked)});
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v==='home'?'':b.dataset.v)};
+$('#home-link').onclick=()=>go('');$('#home-link').onkeydown=e=>{if(e.key==='Enter')go('')};
+function moveSlide(d){const l=LM[cur.l];const n=Math.max(0,Math.min(l.slides.length-1,cur.s+d));if(n===cur.s)return;cur.s=n;
+ if(!$('#present').classList.contains('hide'))drawPresent();else render()}
+
+/* present mode */
+let showNote=false;
+function openPresent(){$('#present').classList.remove('hide');document.body.style.overflow='hidden';drawPresent();$('#pr-next').focus()}
+function closePresent(){$('#present').classList.add('hide');document.body.style.overflow='';render()}
+function drawPresent(){const l=LM[cur.l];const s=l.slides[cur.s];
+ $('#pr-stage').innerHTML=slideHTML(l,s,cur.s,l.slides.length);
+ $('#pr-count').textContent=`${cur.s+1} / ${l.slides.length}`;
+ $('#pr-prog').style.width=((cur.s+1)/l.slides.length*100)+'%';
+ $('#pr-note').textContent=s.n?('강사 노트 · '+s.n):'이 슬라이드에는 노트가 없어요.';
+ $('#pr-note').classList.toggle('hide',!showNote)}
+$('#pr-prev').onclick=()=>moveSlide(-1);$('#pr-next').onclick=()=>moveSlide(1);$('#pr-x').onclick=closePresent;
+$('#pr-n').onclick=()=>{showNote=!showNote;drawPresent()};
+$('#pr-stage').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();moveSlide(e.clientX<r.left+r.width/3?-1:1)};
+let tx=null;$('#present').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#present').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)moveSlide(dx<0?1:-1);tx=null});
+document.addEventListener('keydown',e=>{const pres=!$('#present').classList.contains('hide');
+ if(e.target.matches('input'))return;
+ if(pres){if(e.key==='Escape')closePresent();else if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();moveSlide(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();moveSlide(-1)}else if(e.key==='n'||e.key==='N'){showNote=!showNote;drawPresent()}return}
+ if(cur.v==='lesson'&&cur.tab==='slides'){if(e.key==='ArrowRight')moveSlide(1);else if(e.key==='ArrowLeft')moveSlide(-1)}});
+
+/* theme */
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'라이트':'다크';lsSet(LK+'-th',t)}
+setTheme(lsGet(LK+'-th')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+addEventListener('hashchange',route);
+route();initDb();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
